@@ -4,11 +4,7 @@
 
 
 ![Dashboard](docs/screenshots/dashboard.png)
-![Staff Page](docs/screenshots/staffpage.png)
 ![Dark mode](docs/screenshots/darkmode.png)
-![Receipt](docs/screenshots/receipt.png)
-![Member profile](docs/screenshots/member.png)
-![Record Purchase](docs/screenshots/purchase.png)
 ![Login Page](docs/screenshots/login.png)
 ---
 
@@ -327,6 +323,7 @@ Planned or under consideration:
 ![Member profile](docs/screenshots/member.png)
 ![Record Purchase](docs/screenshots/purchase.png)
 ![Login Page](docs/screenshots/login.png)
+![Rewards Page](docs/screenshots/rewards.png)
 
 ---
 
