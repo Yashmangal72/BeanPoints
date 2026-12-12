@@ -1,0 +1,66 @@
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.date-input {
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.date-input:focus {
+  border-color: var(--amber);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(217, 150, 43, 0.2);
+}
+
+.type-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.type-purchase {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.type-welcome {
+  background: var(--amber-soft);
+  color: var(--warn-text);
+}
+
+.type-redemption {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.type-expired {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.type-adjustment {
+  background: var(--neutral-bg);
+  color: var(--text-muted);
+}
+
+.tx-description {
+  max-width: 320px;
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

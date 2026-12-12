@@ -1,0 +1,103 @@
+.reward-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.reward-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.reward-option:hover:not(:disabled) {
+  border-color: var(--amber);
+}
+
+.reward-option.is-selected {
+  border-color: var(--accent-text);
+  background: var(--amber-soft);
+}
+
+.reward-option:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.reward-option.is-locked {
+  background: var(--surface-3);
+  cursor: not-allowed;
+}
+
+.reward-option.is-locked .reward-thumb {
+  filter: grayscale(0.8);
+  opacity: 0.6;
+}
+
+.reward-option.is-locked strong,
+.reward-option.is-locked .muted {
+  color: var(--text-muted);
+}
+
+.reward-image.reward-thumb {
+  width: 60px;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  border-radius: 10px;
+}
+
+.reward-thumb svg {
+  width: 22px;
+  height: 22px;
+}
+
+.reward-option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.reward-option-text strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reward-need {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reward-radio {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+}
+
+.reward-option.is-selected .reward-radio {
+  border-color: var(--accent-text);
+  background: radial-gradient(circle, var(--brown-700) 45%, transparent 50%);
+}
+
+.points-spent {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.success-points.loss-text {
+  color: var(--red);
+}

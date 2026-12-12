@@ -1,0 +1,324 @@
+/* ==========================================================
+   GLOBAL STYLES: colours, reset, buttons, form inputs
+   Change a colour here (in :root) and it changes everywhere.
+   ========================================================== */
+
+:root {
+  /* Surfaces */
+  --bg: #f3ebe1;
+  --card: #fffaf4;
+  --border: #e6d9c8;
+  --border-strong: #d6c3a9;
+
+  /* Text */
+  --text: #2a1c14;
+  --text-muted: #8b7868;
+
+  /* Browns (sidebar, buttons) */
+  --brown-950: #1c110b;
+  --brown-900: #2a1b14;
+  --brown-800: #3a2519;
+  --brown-700: #4b2f21;
+  --brown-600: #6a432d;
+
+  /* Accents */
+  --amber: #d9962b;
+  --amber-soft: #f6e6c8;
+  --red: #b83a2b;
+  --red-soft: #fbe9e6;
+
+    /* Theme colours (dark.css redefines these for dark mode) */
+  --accent-text: #4b2f21;
+  --btn-hover: #2a1b14;
+  --input-bg: #fff;
+  --surface-2: #f6ecdf;
+  --surface-3: #f6f0e8;
+  --tint-1: rgba(42, 27, 20, 0.07);
+  --track: rgba(42, 27, 20, 0.14);
+  --topbar-bg: rgba(243, 235, 225, 0.92);
+  --chart-grid: #eadfd1;
+  --skel-a: #ebdfd0;
+  --skel-b: #f4ebdf;
+  --ok-bg: #e3f4e8;
+  --ok-bg-2: #d9efdf;
+  --ok-text: #23633b;
+  --ok-text-2: #2c7a49;
+  --ok-border: #bfe0c9;
+  --info-bg: #e6edf9;
+  --info-text: #2f4f8f;
+  --neutral-bg: #ece5dc;
+  --warn-text: #8a5a12;
+  --red-border: #efc4bd;
+  --red-hover: #f6d8d3;
+  --red-solid-hover: #9a2f22;
+  
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(42, 27, 20, 0.06), 0 10px 30px rgba(42, 27, 20, 0.08);
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+a {
+  color: var(--accent-text);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.btn-primary {
+  background: var(--brown-700);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.link-btn:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brown-600);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--tint-1);
+}
+
+/* ---------- Form fields ---------- */
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input::placeholder {
+  color: #b5a595;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(217, 150, 43, 0.22);
+}
+
+.input-error {
+  border-color: var(--red);
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input.has-toggle {
+  padding-right: 42px;
+}
+
+.input-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.input-toggle:hover {
+  color: var(--text);
+}
+
+.field-error {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--red);
+}
+
+.field-hint {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.form-alert {
+  margin-bottom: 16px;
+  padding: 10px 13px;
+  border: 1px solid var(--red-border);
+  border-radius: 10px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 13px;
+}
+
+.form-note {
+  margin: -6px 0 14px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--amber-soft);
+  color: var(--accent-text);
+  font-size: 12.5px;
+}
+
+/* ---------- Misc ---------- */
+
+.card {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.page-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border-strong);
+  border-top-color: var(--accent-text);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.not-found {
+  text-align: center;
+}
+
+.not-found h1 {
+  margin-bottom: 6px;
+  font-size: 24px;
+}
+
+.not-found p {
+  margin-bottom: 18px;
+  color: var(--text-muted);
+}

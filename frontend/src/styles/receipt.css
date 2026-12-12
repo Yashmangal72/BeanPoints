@@ -1,0 +1,99 @@
+/* The receipt is always "paper" (white, dark ink), even in dark mode */
+.receipt {
+  max-width: 320px;
+  margin: 4px auto 10px;
+  padding: 22px 20px;
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: #1c1c1c;
+  font-family: 'Courier New', ui-monospace, monospace;
+  font-size: 13px;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
+}
+
+.receipt-brand {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.receipt-sub {
+  margin: 2px 0 0;
+  color: #555;
+  text-align: center;
+}
+
+.receipt-line {
+  margin: 12px 0;
+  border: 0;
+  border-top: 1px dashed #777;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 2px 0;
+}
+
+.receipt-row span:last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.receipt-row-strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.receipt-thanks {
+  margin: 0;
+  text-align: center;
+}
+
+/* ---------- Printing: only the receipt goes onto the paper ---------- */
+@media print {
+  @page {
+    margin: 8mm;
+  }
+
+  html body {
+    background: var(--input-bg);
+  }
+
+  html body #root {
+    display: none;
+  }
+
+  html body .modal-backdrop {
+    position: static;
+    display: block;
+    padding: 0;
+    background: none;
+  }
+
+  html body .modal {
+    max-width: none;
+    max-height: none;
+    background: none;
+    box-shadow: none;
+  }
+
+  html body .modal-head,
+  html body .receipt-actions {
+    display: none;
+  }
+
+  html body .modal-body {
+    overflow: visible;
+    padding: 0;
+  }
+
+  html body .receipt {
+    max-width: 80mm;
+    margin: 0 auto;
+    padding: 0;
+    box-shadow: none;
+  }
+}

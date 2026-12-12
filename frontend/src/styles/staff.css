@@ -1,0 +1,117 @@
+/* Staff page. The dialog (.modal) and red buttons come from rewards.css. */
+
+.staff-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.row-inactive .staff-name,
+.row-inactive .avatar {
+  opacity: 0.55;
+}
+
+.role-select {
+  min-width: 116px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill-active {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.pill-inactive,
+.pill-revoked {
+  background: var(--neutral-bg);
+  color: var(--text-muted);
+}
+
+.pill-used {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.pill-expired {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.role-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.role-owner {
+  background: var(--amber-soft);
+  color: var(--warn-text);
+}
+
+/* Create-invite dialog */
+
+.role-options {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.role-options legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.role-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--input-bg);
+  cursor: pointer;
+}
+
+.role-option.is-selected {
+  border-color: var(--accent-text);
+  background: var(--amber-soft);
+}
+
+.role-option input {
+  margin-top: 3px;
+  accent-color: var(--accent-text);
+}
+
+.role-option small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.invite-code {
+  margin: 4px 0 12px;
+  padding: 16px;
+  border: 1px dashed var(--brown-700);
+  border-radius: 12px;
+  background: var(--amber-soft);
+  color: var(--accent-text);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  user-select: all;
+}
