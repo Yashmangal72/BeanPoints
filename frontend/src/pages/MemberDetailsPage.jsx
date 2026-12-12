@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { fetchMemberOverview } from '../api/membersApi.js';
 import StatCard from '../components/dashboard/StatCard.jsx';
 import ErrorBox from '../components/ErrorBox.jsx';
+import AdjustPointsModal from '../components/members/AdjustPointsModal.jsx';
 import HistoryTable from '../components/members/HistoryTable.jsx';
 import {
   CalendarIcon,
@@ -13,6 +14,7 @@ import {
   PhoneIcon,
 } from '../components/members/MemberIcons.jsx';
 import { CashIcon, GiftIcon, StarIcon } from '../components/StatIcons.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 import { getErrorMessage } from '../utils/errors.js';
 import { formatAmount, formatDate, formatNumber, initialsOf, tierLabel } from '../utils/format.js';
 import '../styles/members.css';
@@ -28,12 +30,15 @@ export default function MemberDetailsPage() {
   const { id } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const canAdjust = user.role !== 'STAFF'; // only owners and managers can change balances
 
   const [overview, setOverview] = useState(null);
   const [error, setError] = useState('');
   const [notFound, setNotFound] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [tab, setTab] = useState('overview');
+  const [adjusting, setAdjusting] = useState(false);
 
   // The form pages send us here with a message like "Member registered successfully."
   const [flash, setFlash] = useState(location.state?.flash || '');
@@ -119,18 +124,23 @@ export default function MemberDetailsPage() {
               )}
             </ul>
           </div>
-            <div className="profile-edit profile-actions">
-              <Link to={`/purchases/new?member=${member.id}`} className="btn btn-primary btn-sm">
-                <CartIcon size={14} /> Record Purchase
-              </Link>
-              {/* Opens the redeem page with this member already selected */}
-              <Link to={`/redemptions/new?member=${member.id}`} className="btn btn-outline btn-sm">
-                <GiftIcon size={14} /> Redeem
-              </Link>
-              <Link to={`/members/${member.id}/edit`} className="btn btn-outline btn-sm">
-                <PencilIcon size={14} /> Edit
-              </Link>
-            </div>
+          <div className="profile-edit profile-actions">
+            <Link to={`/purchases/new?member=${member.id}`} className="btn btn-primary btn-sm">
+              <CartIcon size={14} /> Record Purchase
+            </Link>
+            {/* Opens the redeem page with this member already selected */}
+            <Link to={`/redemptions/new?member=${member.id}`} className="btn btn-outline btn-sm">
+              <GiftIcon size={14} /> Redeem
+            </Link>
+            {canAdjust && (
+              <button type="button" className="btn btn-outline btn-sm" onClick={() => setAdjusting(true)}>
+                <StarIcon size={14} /> Adjust Points
+              </button>
+            )}
+            <Link to={`/members/${member.id}/edit`} className="btn btn-outline btn-sm">
+              <PencilIcon size={14} /> Edit
+            </Link>
+          </div>
         </section>
 
         <section className={`tier-card ${tierClass}`}>
@@ -238,9 +248,24 @@ export default function MemberDetailsPage() {
 
       {tab !== 'overview' && (
         <section className="card panel">
-          {/* key = remount (fresh page 0) when switching tabs */}
-          <HistoryTable key={tab} kind={tab} memberId={member.id} size={10} />
+          {/* key = remount (fresh page 0) when switching tabs or after an adjustment */}
+          <HistoryTable key={`${tab}-${reloadKey}`} kind={tab} memberId={member.id} size={10} />
         </section>
+      )}
+
+      {adjusting && (
+        <AdjustPointsModal
+          member={member}
+          onClose={() => setAdjusting(false)}
+          onSaved={(result) => {
+            setAdjusting(false);
+            setFlash(
+              `${result.pointsDelta > 0 ? 'Added' : 'Removed'} ${formatNumber(Math.abs(result.pointsDelta))} points. ` +
+                `New balance: ${formatNumber(result.pointsBalance)}.`
+            );
+            setReloadKey((k) => k + 1); // reload the totals and history
+          }}
+        />
       )}
     </>
   );

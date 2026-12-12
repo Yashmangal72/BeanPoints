@@ -1,0 +1,76 @@
+/* Add / Remove switch */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 4px 0 16px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.segmented-btn {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.segmented-btn.is-add.is-active {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.segmented-btn.is-remove.is-active {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* One-tap reasons */
+.reason-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.reason-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.reason-chip:hover:not(:disabled) {
+  background: var(--tint-1);
+  color: var(--text);
+}
+
+/* "New balance" line */
+.adjust-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--amber-soft);
+}
+
+.adjust-preview .is-negative {
+  color: var(--red);
+}

@@ -106,6 +106,27 @@ public class Member {
         pointsBalance -= points;
     }
 
+    // Manual corrections change the balance only: lifetime points and tier stay as they are
+    public void addAdjustedPoints(long points) {
+        if (points <= 0) {
+            throw new IllegalArgumentException(
+                    "Adjustment must be a positive number of points"
+            );
+        }
+
+        pointsBalance = Math.addExact(pointsBalance, points);
+    }
+
+    public void removeAdjustedPoints(long points) {
+        if (points <= 0 || points > pointsBalance) {
+            throw new IllegalArgumentException(
+                    "Invalid number of points to remove"
+            );
+        }
+
+        pointsBalance -= points;
+    }
+
     public void removeExpiredPoints(long points) {
         if (points < 0 || points > pointsBalance) {
             throw new IllegalArgumentException(

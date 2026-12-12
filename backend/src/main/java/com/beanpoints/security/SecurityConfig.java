@@ -72,6 +72,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/api/rewards/**")
                         .hasAnyRole("OWNER", "MANAGER")
 
+                        // Manual point adjustments: only OWNER/MANAGER
+                        .requestMatchers(HttpMethod.POST, "/api/members/*/adjustments")
+                        .hasAnyRole("OWNER", "MANAGER")
+
                         // Everything else just needs a valid login
                         .anyRequest().authenticated()
                 )

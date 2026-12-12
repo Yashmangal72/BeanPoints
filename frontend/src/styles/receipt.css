@@ -1,53 +1,62 @@
-/* The receipt is always "paper" (white, dark ink), even in dark mode */
-.receipt {
+/* The receipt is always "paper" (white, dark ink), even in dark mode.
+   Colours are fixed on purpose (not theme variables) and the selectors are
+   doubled so no theme or global rule can override them. */
+.receipt.receipt {
   max-width: 320px;
   margin: 4px auto 10px;
   padding: 22px 20px;
   border-radius: 6px;
-  background: var(--input-bg);
+  background: #ffffff;
   color: #1c1c1c;
   font-family: 'Courier New', ui-monospace, monospace;
   font-size: 13px;
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
 }
 
-.receipt-brand {
+/* Children follow the paper ink instead of the theme text colour */
+.receipt.receipt h3,
+.receipt.receipt p,
+.receipt.receipt span {
+  color: inherit;
+}
+
+.receipt.receipt .receipt-brand {
   margin: 0;
   font-size: 20px;
   letter-spacing: 0.5px;
   text-align: center;
 }
 
-.receipt-sub {
+.receipt.receipt .receipt-sub {
   margin: 2px 0 0;
-  color: #555;
+  color: #555555;
   text-align: center;
 }
 
-.receipt-line {
+.receipt.receipt .receipt-line {
   margin: 12px 0;
   border: 0;
-  border-top: 1px dashed #777;
+  border-top: 1px dashed #777777;
 }
 
-.receipt-row {
+.receipt.receipt .receipt-row {
   display: flex;
   justify-content: space-between;
   gap: 14px;
   padding: 2px 0;
 }
 
-.receipt-row span:last-child {
+.receipt.receipt .receipt-row span:last-child {
   text-align: right;
   overflow-wrap: anywhere;
 }
 
-.receipt-row-strong {
+.receipt.receipt .receipt-row-strong {
   font-size: 15px;
   font-weight: 700;
 }
 
-.receipt-thanks {
+.receipt.receipt .receipt-thanks {
   margin: 0;
   text-align: center;
 }
@@ -59,7 +68,7 @@
   }
 
   html body {
-    background: var(--input-bg);
+    background: #ffffff;
   }
 
   html body #root {
@@ -90,7 +99,7 @@
     padding: 0;
   }
 
-  html body .receipt {
+  html body .receipt.receipt {
     max-width: 80mm;
     margin: 0 auto;
     padding: 0;

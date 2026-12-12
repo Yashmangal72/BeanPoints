@@ -36,3 +36,7 @@ export const fetchMemberTransactions = (id, { page = 0, size = 10 } = {}) =>
 export const createMember = (payload) => api.post('/api/members', payload).then((res) => res.data);
 
 export const updateMember = (id, payload) => api.put(`/api/members/${id}`, payload).then((res) => res.data);
+
+// Add or remove points with a reason (Owner / Manager only). points > 0 adds, points < 0 removes.
+export const adjustMemberPoints = (id, { points, reason }) =>
+  api.post(`/api/members/${id}/adjustments`, { points, reason }).then((res) => res.data);
