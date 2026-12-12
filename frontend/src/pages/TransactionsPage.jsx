@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 
 import { fetchTransactions } from '../api/transactionsApi.js';
 import ErrorBox from '../components/ErrorBox.jsx';
+import ExportButton from '../components/ExportButton.jsx';
 import { SearchIcon } from '../components/Icons.jsx';
 import Pagination from '../components/Pagination.jsx';
 import useDebounce from '../hooks/useDebounce.js';
+import { csvDateTime, fetchAllRows, todayStamp } from '../utils/csv.js';
 import { getErrorMessage } from '../utils/errors.js';
 import { formatDate, formatNumber, initialsOf } from '../utils/format.js';
 import { transactionKind, transactionTypeLabel } from '../utils/labels.js';
@@ -25,6 +27,23 @@ const TABS = [
 
 const formatTime = (value) =>
   new Date(value).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+// Every transaction matching the current search / type / dates, as CSV rows
+async function loadTransactionsForExport(query) {
+  const items = await fetchAllRows((page) => fetchTransactions({ ...query, page, size: 50 }));
+
+  return {
+    headers: ['Date', 'Member ID', 'Member', 'Type', 'Description', 'Points'],
+    rows: items.map((t) => [
+      csvDateTime(t.createdAt),
+      t.memberId,
+      t.memberName,
+      transactionTypeLabel(t.type, t.description),
+      t.description,
+      t.pointsDelta,
+    ]),
+  };
+}
 
 const EMPTY_QUERY = { search: '', kind: 'ALL', from: '', to: '', page: 0 };
 
@@ -81,9 +100,16 @@ export default function TransactionsPage() {
 
   return (
     <>
-      <div className="page-head">
-        <h1>Transactions</h1>
-        <p>Every point earned, spent or expired across all members</p>
+      <div className="page-head page-head-row">
+        <div>
+          <h1>Transactions</h1>
+          <p>Every point earned, spent or expired across all members</p>
+        </div>
+        <ExportButton
+          filename={`transactions-${todayStamp()}.csv`}
+          load={() => loadTransactionsForExport(query)}
+          disabled={!result || result.totalElements === 0}
+        />
       </div>
 
       <div className="toolbar">

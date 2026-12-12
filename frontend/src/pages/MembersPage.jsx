@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 
 import { fetchMembers, fetchTierCounts } from '../api/membersApi.js';
 import ErrorBox from '../components/ErrorBox.jsx';
+import ExportButton from '../components/ExportButton.jsx';
 import { EyeIcon, SearchIcon } from '../components/Icons.jsx';
 import { PencilIcon, PlusIcon } from '../components/members/MemberIcons.jsx';
 import TierBadge from '../components/members/TierBadge.jsx';
 import Pagination from '../components/Pagination.jsx';
 import useDebounce from '../hooks/useDebounce.js';
+import { csvDate, csvDateTime, fetchAllRows, todayStamp } from '../utils/csv.js';
 import { getErrorMessage } from '../utils/errors.js';
 import { formatDate, formatNumber, initialsOf } from '../utils/format.js';
 import '../styles/members.css';
@@ -28,6 +30,26 @@ const SORTS = [
   { key: 'name', label: 'Name A–Z' },
   { key: 'points', label: 'Most points' },
 ];
+
+// Every member matching the current search / tier / sort, as CSV rows
+async function loadMembersForExport(query) {
+  const members = await fetchAllRows((page) => fetchMembers({ ...query, page, size: 50 }));
+
+  return {
+    headers: ['ID', 'Name', 'Phone', 'Email', 'Date of birth', 'Tier', 'Points balance', 'Lifetime points', 'Joined'],
+    rows: members.map((m) => [
+      m.id,
+      m.fullName,
+      m.phone,
+      m.email,
+      csvDate(m.dateOfBirth),
+      m.tier,
+      m.pointsBalance,
+      m.lifetimePoints,
+      csvDateTime(m.createdAt),
+    ]),
+  };
+}
 
 export default function MembersPage() {
   // What the person types, and the same text once they pause (so we don't call the API per keystroke)
@@ -105,9 +127,16 @@ export default function MembersPage() {
           <h1>Members</h1>
           <p>Manage your café members</p>
         </div>
-        <Link to="/members/new" className="btn btn-primary">
-          <PlusIcon size={16} /> Add Member
-        </Link>
+        <div className="page-head-actions">
+          <ExportButton
+            filename={`members-${todayStamp()}.csv`}
+            load={() => loadMembersForExport(query)}
+            disabled={!result || result.totalElements === 0}
+          />
+          <Link to="/members/new" className="btn btn-primary">
+            <PlusIcon size={16} /> Add Member
+          </Link>
+        </div>
       </div>
 
       <div className="toolbar">

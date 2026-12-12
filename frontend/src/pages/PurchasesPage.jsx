@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 
 import { fetchPurchases } from '../api/purchasesApi.js';
 import ErrorBox from '../components/ErrorBox.jsx';
+import ExportButton from '../components/ExportButton.jsx';
 import { PlusIcon } from '../components/members/MemberIcons.jsx';
 import Pagination from '../components/Pagination.jsx';
+import { csvDateTime, fetchAllRows, todayStamp } from '../utils/csv.js';
 import { getErrorMessage } from '../utils/errors.js';
 import { formatAmount, formatDate, formatNumber, initialsOf } from '../utils/format.js';
 import '../styles/members.css';
@@ -17,6 +19,23 @@ const PAGE_SIZE = 10;
 // "2026-11-07T10:30:00" -> "10:30 AM"
 const formatTime = (value) =>
   new Date(value).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+// Every purchase, newest first, as CSV rows
+async function loadPurchasesForExport() {
+  const purchases = await fetchAllRows((page) => fetchPurchases({ page, size: 50 }));
+
+  return {
+    headers: ['Receipt no.', 'Date', 'Member ID', 'Member', 'Amount (INR)', 'Points earned'],
+    rows: purchases.map((p) => [
+      `P-${String(p.id).padStart(6, '0')}`,
+      csvDateTime(p.createdAt),
+      p.memberId,
+      p.memberName,
+      p.amount,
+      p.pointsEarned,
+    ]),
+  };
+}
 
 export default function PurchasesPage() {
   const [page, setPage] = useState(0);
@@ -55,9 +74,16 @@ export default function PurchasesPage() {
           <h1>Purchases</h1>
           <p>Every purchase recorded at your café</p>
         </div>
-        <Link to="/purchases/new" className="btn btn-primary">
-          <PlusIcon size={16} /> Record Purchase
-        </Link>
+        <div className="page-head-actions">
+          <ExportButton
+            filename={`purchases-${todayStamp()}.csv`}
+            load={loadPurchasesForExport}
+            disabled={!result || result.totalElements === 0}
+          />
+          <Link to="/purchases/new" className="btn btn-primary">
+            <PlusIcon size={16} /> Record Purchase
+          </Link>
+        </div>
       </div>
 
       {error ? (
@@ -141,7 +167,7 @@ export default function PurchasesPage() {
           )}
         </section>
       )}
-       {receipt && <ReceiptModal kind="purchase" data={receipt} onClose={() => setReceipt(null)} />}
+      {receipt && <ReceiptModal kind="purchase" data={receipt} onClose={() => setReceipt(null)} />}
     </>
   );
 }
