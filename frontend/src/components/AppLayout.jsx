@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
+import NotificationBell from './NotificationBell.jsx';
 import TopSearch from './TopSearch.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import {
-  BellIcon,
   DashboardIcon,
   LogoutIcon,
   MembersIcon,
@@ -13,7 +13,6 @@ import {
   PurchasesIcon,
   RedemptionsIcon,
   RewardsIcon,
-  SearchIcon,
   StaffIcon,
   SunIcon,
   TransactionsIcon,
@@ -97,20 +96,18 @@ export default function AppLayout() {
           <TopSearch />
 
           <div className="topbar-right">
-
             <button
-                type="button"
-                className="icon-btn"
-                onClick={toggle}
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-              >
-                {theme === 'dark' ? <SunIcon size={19} /> : <MoonIcon size={19} />}
-              </button>
-
-            <button type="button" className="icon-btn" aria-label="Notifications">
-              <BellIcon size={19} />
+              type="button"
+              className="icon-btn"
+              onClick={toggle}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            >
+              {theme === 'dark' ? <SunIcon size={19} /> : <MoonIcon size={19} />}
             </button>
+
+            <NotificationBell />
+
             <div className="user-chip">
               <span className="avatar">{initialsOf(user.fullName)}</span>
               <span className="user-chip-text">
