@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react';
 
-import { fetchDashboard, fetchPointsActivity } from '../api/dashboardApi.js';
+import { fetchDashboard, fetchDashboardInsights, fetchPointsActivity } from '../api/dashboardApi.js';
+import ExpiringSoon from '../components/dashboard/ExpiringSoon.jsx';
 import PointsChart from '../components/dashboard/PointsChart.jsx';
 import RangeSelect from '../components/dashboard/RangeSelect.jsx';
 import RecentActivity from '../components/dashboard/RecentActivity.jsx';
 import StatCard from '../components/dashboard/StatCard.jsx';
 import TierDonut from '../components/dashboard/TierDonut.jsx';
+import TopMembers from '../components/dashboard/TopMembers.jsx';
 import TopRewards from '../components/dashboard/TopRewards.jsx';
 import { CashIcon, GiftIcon, PeopleIcon, StarIcon } from '../components/StatIcons.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { getErrorMessage } from '../utils/errors.js';
 import { formatCurrency, formatNumber } from '../utils/format.js';
 import '../styles/dashboard.css';
+import '../styles/insights.css';
 
 function greeting() {
   const hour = new Date().getHours();
@@ -59,6 +62,8 @@ export default function DashboardPage() {
   const [dashboardError, setDashboardError] = useState('');
   const [activity, setActivity] = useState(null); // { days, rows }
   const [activityError, setActivityError] = useState('');
+  const [insights, setInsights] = useState(null); // expiring points + top members
+  const [insightsError, setInsightsError] = useState('');
 
   // Cards, tiers, recent activity, top rewards
   useEffect(() => {
@@ -97,8 +102,27 @@ export default function DashboardPage() {
     };
   }, [chartDays, reloadKey]);
 
+  // Expiring points + top members. Kept separate so a problem here never hides the rest.
+  useEffect(() => {
+    let cancelled = false;
+    setInsightsError('');
+
+    fetchDashboardInsights(days)
+      .then((data) => {
+        if (!cancelled) setInsights(data);
+      })
+      .catch((error) => {
+        if (!cancelled) setInsightsError(getErrorMessage(error, 'Could not load these panels.'));
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [days, reloadKey]);
+
   const retry = () => setReloadKey((key) => key + 1);
   const dashboardStale = dashboard !== null && dashboard.periodDays !== days;
+  const insightsStale = insights !== null && insights.periodDays !== days;
   const chartStale = activity !== null && activity.days !== chartDays;
 
   const period = dashboard?.period;
@@ -191,6 +215,20 @@ export default function DashboardPage() {
         <div className="dash-row dash-row-bottom">
           <RecentActivity items={dashboard.recentActivity} />
           <TopRewards items={dashboard.topRewards} days={dashboard.periodDays} />
+        </div>
+      )}
+
+      {insightsError && <ErrorBox message={insightsError} onRetry={retry} />}
+      {!insights && !insightsError && (
+        <div className="insights-row">
+          <div className="skeleton skeleton-panel" />
+          <div className="skeleton skeleton-panel" />
+        </div>
+      )}
+      {insights && (
+        <div className={insightsStale ? 'insights-row is-refreshing' : 'insights-row'}>
+          <ExpiringSoon data={insights.expiringSoon} />
+          <TopMembers items={insights.topMembers} days={insights.periodDays} />
         </div>
       )}
     </>

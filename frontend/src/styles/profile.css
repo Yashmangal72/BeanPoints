@@ -75,6 +75,19 @@
   font-weight: 600;
 }
 
+/* Both cards match the taller one's height */
+.account-layout.account-layout {
+  align-items: stretch;
+}
+
+/* Keep the profile card's content centred vertically now that it is taller */
+.account-card.account-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (max-width: 900px) {
   .account-layout {
     grid-template-columns: 1fr;

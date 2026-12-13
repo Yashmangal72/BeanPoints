@@ -6,3 +6,7 @@ export const fetchDashboard = (days) =>
 
 export const fetchPointsActivity = (days) =>
   api.get('/api/dashboard/points-activity', { params: { days } }).then((res) => res.data);
+
+// Points expiring soon + top earners. `days` only affects the top earners.
+export const fetchDashboardInsights = (days) =>
+  api.get('/api/dashboard/insights', { params: { days } }).then((res) => res.data);

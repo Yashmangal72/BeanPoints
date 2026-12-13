@@ -210,15 +210,25 @@
   }
 }
 
-/* Buttons at the top-right of the member profile card (Member Details page) */
-.profile-actions {
+/* Buttons on the member profile card: they sit on their own row under the
+   name and contacts, so they never cover the name, however many there are */
+.profile-card.profile-card {
+  flex-wrap: wrap;
+}
+
+.profile-card .profile-edit.profile-actions {
+  position: static;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
 }
 
 @media (max-width: 700px) {
-  .profile-actions {
-    flex-wrap: wrap;
-    justify-content: flex-end;
+  .profile-card.profile-card {
+    padding-top: 20px;
   }
 }

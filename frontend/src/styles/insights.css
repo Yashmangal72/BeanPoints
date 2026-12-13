@@ -1,0 +1,113 @@
+/* Two equal panels under the recent activity row */
+.insights-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* "Next 7 days / Next 30 days" boxes */
+.expiry-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.expiry-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+}
+
+.expiry-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.expiry-tile strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.expiry-tile small {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+/* Rows shared by both lists */
+.insight-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insight-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.insight-list li:first-child {
+  border-top: 0;
+}
+
+.insight-rank {
+  width: 18px;
+  flex: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.insight-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.insight-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.insight-name:hover {
+  text-decoration: underline;
+}
+
+.insight-text small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.insight-value {
+  flex: none;
+  color: var(--ok-text-2);
+  font-weight: 700;
+}
+
+.insight-value.expiring {
+  color: var(--warn-text);
+}
+
+@media (max-width: 900px) {
+  .insights-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
