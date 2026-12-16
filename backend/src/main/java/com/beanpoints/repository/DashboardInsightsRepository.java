@@ -84,7 +84,9 @@ public class DashboardInsightsRepository {
                 SELECT m.id, m.fullName, m.tier, SUM(t.pointsDelta)
                 FROM PointTransaction t
                 JOIN t.member m
+                JOIN t.purchase pu
                 WHERE t.type = :type
+                  AND pu.voidedAt IS NULL
                   AND t.createdAt >= :since
                   AND t.description NOT LIKE 'Welcome bonus%'
                 GROUP BY m.id, m.fullName, m.tier

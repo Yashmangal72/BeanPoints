@@ -15,12 +15,14 @@ public interface PurchaseRepository
 
     Page<Purchase> findByMember_Id(Long memberId, Pageable pageable);
 
-    long countByMember_Id(Long memberId);
+    // Voided purchases do not count towards a member's totals
+    @Query("SELECT COUNT(p) FROM Purchase p WHERE p.member.id = :memberId AND p.voidedAt IS NULL")
+    long countByMember_Id(@Param("memberId") Long memberId);
 
     // SUM / MAX return null when the member has no purchases yet
-    @Query("SELECT SUM(p.amount) FROM Purchase p WHERE p.member.id = :memberId")
+    @Query("SELECT SUM(p.amount) FROM Purchase p WHERE p.member.id = :memberId AND p.voidedAt IS NULL")
     BigDecimal sumAmountByMemberId(@Param("memberId") Long memberId);
 
-    @Query("SELECT MAX(p.createdAt) FROM Purchase p WHERE p.member.id = :memberId")
+    @Query("SELECT MAX(p.createdAt) FROM Purchase p WHERE p.member.id = :memberId AND p.voidedAt IS NULL")
     LocalDateTime findLastPurchaseAt(@Param("memberId") Long memberId);
 }

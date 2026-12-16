@@ -71,7 +71,7 @@ public class MemberService {
     // ------------------------------------------------------------
 
     /**
-     * @param search text matched against name, phone and email (may be null)
+     * @param search text matched against name, phone and email (maybe null)
      * @param tier   only this tier, or null for every tier
      * @param sort   newest (default) | oldest | name | points
      */
@@ -201,7 +201,8 @@ public class MemberService {
                                 purchase.getId(),
                                 purchase.getAmount(),
                                 purchase.getPointsEarned(),
-                                purchase.getCreatedAt()
+                                purchase.getCreatedAt(),
+                                purchase.isVoided()
                         ))
         );
     }

@@ -76,6 +76,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/members/*/adjustments")
                         .hasAnyRole("OWNER", "MANAGER")
 
+                        // Voiding a purchase (and its preview): only OWNER/MANAGER
+                        .requestMatchers("/api/purchases/*/void", "/api/purchases/*/void-preview")
+                        .hasAnyRole("OWNER", "MANAGER")
+
                         // Everything else just needs a valid login
                         .anyRequest().authenticated()
                 )

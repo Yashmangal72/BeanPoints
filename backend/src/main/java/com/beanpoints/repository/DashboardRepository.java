@@ -38,7 +38,7 @@ public class DashboardRepository {
 
     public long countPurchases() {
         return entityManager.createQuery(
-                "SELECT COUNT(p) FROM Purchase p",
+                "SELECT COUNT(p) FROM Purchase p WHERE p.voidedAt IS NULL",
                 Long.class
         ).getSingleResult();
     }
@@ -52,7 +52,7 @@ public class DashboardRepository {
 
     public BigDecimal calculateRevenue() {
         BigDecimal revenue = entityManager.createQuery(
-                "SELECT SUM(p.amount) FROM Purchase p",
+                "SELECT SUM(p.amount) FROM Purchase p WHERE p.voidedAt IS NULL",
                 BigDecimal.class
         ).getSingleResult();
 
@@ -142,7 +142,7 @@ public class DashboardRepository {
 
     public long countPurchasesSince(LocalDateTime since) {
         return entityManager.createQuery(
-                "SELECT COUNT(p) FROM Purchase p WHERE p.createdAt >= :since",
+                "SELECT COUNT(p) FROM Purchase p WHERE p.createdAt >= :since AND p.voidedAt IS NULL",
                 Long.class
         ).setParameter("since", since).getSingleResult();
     }
@@ -156,7 +156,7 @@ public class DashboardRepository {
 
     public BigDecimal calculateRevenueSince(LocalDateTime since) {
         BigDecimal revenue = entityManager.createQuery(
-                "SELECT SUM(p.amount) FROM Purchase p WHERE p.createdAt >= :since",
+                "SELECT SUM(p.amount) FROM Purchase p WHERE p.createdAt >= :since AND p.voidedAt IS NULL",
                 BigDecimal.class
         ).setParameter("since", since).getSingleResult();
 

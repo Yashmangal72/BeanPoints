@@ -15,7 +15,10 @@ public class PurchaseMapper {
                 purchase.getAmount(),
                 purchase.getPointsEarned(),
                 purchase.getMember().getPointsBalance(),
-                purchase.getCreatedAt()
+                purchase.getCreatedAt(),
+                purchase.isVoided(),
+                purchase.getVoidedAt(),
+                purchase.getVoidReason()
         );
     }
 }

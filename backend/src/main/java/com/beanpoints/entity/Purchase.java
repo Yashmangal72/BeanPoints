@@ -34,6 +34,15 @@ public class Purchase {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    // Set when a manager or owner voids the purchase; null means it still counts
+    private LocalDateTime voidedAt;
+
+    @Column(length = 200)
+    private String voidReason;
+
+    @Column(length = 100)
+    private String voidedBy;
+
     protected Purchase() {
     }
 
@@ -46,6 +55,21 @@ public class Purchase {
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
+    }
+
+    /** Marks the purchase as voided. It is kept (not deleted) so the history stays honest. */
+    public void markVoided(String reason, String staffName, LocalDateTime when) {
+        if (voidedAt != null) {
+            throw new IllegalStateException("Purchase is already voided");
+        }
+
+        this.voidedAt = when;
+        this.voidReason = reason;
+        this.voidedBy = staffName;
+    }
+
+    public boolean isVoided() {
+        return voidedAt != null;
     }
 
     public Long getId() {
@@ -66,5 +90,17 @@ public class Purchase {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public LocalDateTime getVoidedAt() {
+        return voidedAt;
+    }
+
+    public String getVoidReason() {
+        return voidReason;
+    }
+
+    public String getVoidedBy() {
+        return voidedBy;
     }
 }

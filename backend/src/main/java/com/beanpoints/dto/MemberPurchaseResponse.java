@@ -7,6 +7,7 @@ public record MemberPurchaseResponse(
         Long id,
         BigDecimal amount,
         long pointsEarned,
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+        boolean voided
 ) {
 }

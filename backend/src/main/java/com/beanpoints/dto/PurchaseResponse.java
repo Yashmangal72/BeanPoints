@@ -10,6 +10,9 @@ public record PurchaseResponse(
         BigDecimal amount,
         long pointsEarned,
         long pointsBalance,
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+        boolean voided,
+        LocalDateTime voidedAt,
+        String voidReason
 ) {
 }

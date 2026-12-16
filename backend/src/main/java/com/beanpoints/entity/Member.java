@@ -127,6 +127,23 @@ public class Member {
         pointsBalance -= points;
     }
 
+    /**
+     * Takes back a voided purchase: the unspent part comes off the balance and
+     * the whole purchase comes off lifetime points. The tier is never lowered.
+     */
+    public void reverseVoidedPurchase(long removedFromBalance, long purchasePoints) {
+        if (removedFromBalance < 0
+                || removedFromBalance > pointsBalance
+                || purchasePoints < 0) {
+            throw new IllegalArgumentException(
+                    "Invalid points for a voided purchase"
+            );
+        }
+
+        pointsBalance -= removedFromBalance;
+        lifetimePoints = Math.max(0, lifetimePoints - purchasePoints);
+    }
+
     public void removeExpiredPoints(long points) {
         if (points < 0 || points > pointsBalance) {
             throw new IllegalArgumentException(
