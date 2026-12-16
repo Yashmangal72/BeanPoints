@@ -12,9 +12,32 @@ import { formatAmount, formatDate, formatNumber, initialsOf } from '../utils/for
 import '../styles/members.css';
 import '../styles/purchases.css';
 import { ReceiptIcon } from '../components/Icons.jsx';
+import VoidPurchaseModal from '../components/purchases/VoidPurchaseModal.jsx';
 import ReceiptModal from '../components/ReceiptModal.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
+import '../styles/void.css';
 
 const PAGE_SIZE = 10;
+
+// Small "stop" icon for the void button
+function VoidIcon({ size = 17 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="m5.6 5.6 12.8 12.8" />
+    </svg>
+  );
+}
 
 // "2026-11-07T10:30:00" -> "10:30 AM"
 const formatTime = (value) =>
@@ -38,12 +61,17 @@ async function loadPurchasesForExport() {
 }
 
 export default function PurchasesPage() {
+  const { user } = useAuth();
+  const canVoid = user.role !== 'STAFF'; // only owners and managers can void
+
   const [page, setPage] = useState(0);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
   const [receipt, setReceipt] = useState(null); // the purchase shown in the receipt dialog
+  const [voiding, setVoiding] = useState(null); // the purchase being voided
+  const [flash, setFlash] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -86,6 +114,15 @@ export default function PurchasesPage() {
         </div>
       </div>
 
+      {flash && (
+        <div className="flash" role="status">
+          <span>{flash}</span>
+          <button type="button" className="flash-close" onClick={() => setFlash('')} aria-label="Dismiss">
+            ×
+          </button>
+        </div>
+      )}
+
       {error ? (
         <ErrorBox message={error} onRetry={() => setReloadKey((k) => k + 1)} />
       ) : !result ? (
@@ -113,10 +150,15 @@ export default function PurchasesPage() {
                 </thead>
                 <tbody>
                   {result.content.map((purchase) => (
-                    <tr key={purchase.id}>
+                    <tr key={purchase.id} className={purchase.voided ? 'is-voided' : undefined}>
                       <td>
                         {formatDate(purchase.createdAt)}
                         <span className="muted"> · {formatTime(purchase.createdAt)}</span>
+                        {purchase.voided && (
+                          <span className="void-pill" title={purchase.voidReason || undefined}>
+                            Voided
+                          </span>
+                        )}
                       </td>
 
                       <td>
@@ -129,17 +171,18 @@ export default function PurchasesPage() {
                       </td>
 
                       <td className="col-right">
-                        {formatAmount(purchase.amount)}
+                        <span className="void-strike">{formatAmount(purchase.amount)}</span>
                       </td>
 
                       <td className="col-right">
-                        <span className="points-gain">
+                        <span className={purchase.voided ? 'void-strike' : 'points-gain'}>
                           +{formatNumber(purchase.pointsEarned)}
                         </span>
                       </td>
 
-                      {/* Receipt button */}
+                      {/* Receipt and void buttons */}
                       <td className="col-right">
+                        <span className="row-actions">
                         <button
                           type="button"
                           className="icon-link"
@@ -149,6 +192,18 @@ export default function PurchasesPage() {
                         >
                           <ReceiptIcon size={17} />
                         </button>
+                        {canVoid && !purchase.voided && (
+                          <button
+                            type="button"
+                            className="icon-link icon-danger"
+                            onClick={() => setVoiding(purchase)}
+                            aria-label={`Void purchase by ${purchase.memberName}`}
+                            title="Void purchase"
+                          >
+                            <VoidIcon />
+                          </button>
+                        )}
+                        </span>
                       </td>
                     </tr>
                   ))}
@@ -168,6 +223,21 @@ export default function PurchasesPage() {
         </section>
       )}
       {receipt && <ReceiptModal kind="purchase" data={receipt} onClose={() => setReceipt(null)} />}
+
+      {voiding && (
+        <VoidPurchaseModal
+          purchase={voiding}
+          onClose={() => setVoiding(null)}
+          onVoided={(result) => {
+            setVoiding(null);
+            setFlash(
+              `Purchase voided. ${formatNumber(result.pointsRemoved)} points were taken back from ${result.memberName}. ` +
+                `New balance: ${formatNumber(result.pointsBalance)}.`
+            );
+            setReloadKey((k) => k + 1);
+          }}
+        />
+      )}
     </>
   );
 }

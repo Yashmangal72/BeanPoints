@@ -1,0 +1,81 @@
+/* "Voided" label and the dimmed row it sits on */
+.void-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 11.5px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+tr.is-voided td {
+  color: var(--text-muted);
+}
+
+tr.is-voided .void-strike {
+  text-decoration: line-through;
+}
+
+/* Red button that opens the void dialog */
+.icon-link.icon-danger:hover {
+  color: var(--red);
+}
+
+/* Summary inside the dialog */
+.void-summary {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.void-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.void-summary span {
+  color: var(--text-muted);
+}
+
+.void-minus {
+  color: var(--red);
+}
+
+.void-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.void-skeleton {
+  height: 84px;
+  margin-bottom: 14px;
+}
+
+/* VOID stamp across the receipt (stays red on the white paper, in any theme) */
+.receipt.receipt .receipt-void {
+  margin: 10px 0 0;
+  padding: 4px 0;
+  border: 2px solid #b83a2b;
+  border-radius: 4px;
+  color: #b83a2b;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.receipt.receipt .receipt-void-note {
+  margin: 6px 0 0;
+  color: #555555;
+  font-size: 12px;
+  text-align: center;
+}

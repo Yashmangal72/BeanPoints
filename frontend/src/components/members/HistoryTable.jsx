@@ -10,6 +10,7 @@ import { formatAmount, formatDate, formatNumber } from '../../utils/format.js';
 import ErrorBox from '../ErrorBox.jsx';
 import Pagination from '../Pagination.jsx';
 import { transactionTypeLabel } from '../../utils/labels.js';
+import '../../styles/void.css';
 
 
 const signed = (n) => `${n >= 0 ? '+' : '-'}${formatNumber(Math.abs(n))}`;
@@ -21,12 +22,27 @@ const KINDS = {
     load: fetchMemberPurchases,
     empty: 'No purchases yet.',
     columns: [
-      { key: 'date', label: 'Date', render: (row) => formatDate(row.createdAt) },
-      { key: 'amount', label: 'Amount', render: (row) => formatAmount(row.amount) },
+      {
+        key: 'date',
+        label: 'Date',
+        render: (row) => (
+          <>
+            {formatDate(row.createdAt)}
+            {row.voided && <span className="void-pill">Voided</span>}
+          </>
+        ),
+      },
+      {
+        key: 'amount',
+        label: 'Amount',
+        render: (row) => <span className={row.voided ? 'void-strike' : undefined}>{formatAmount(row.amount)}</span>,
+      },
       {
         key: 'points',
         label: 'Points Earned',
-        render: (row) => <span className="points-gain">+{formatNumber(row.pointsEarned)}</span>,
+        render: (row) => (
+          <span className={row.voided ? 'void-strike' : 'points-gain'}>+{formatNumber(row.pointsEarned)}</span>
+        ),
       },
     ],
   },
@@ -109,7 +125,7 @@ export default function HistoryTable({ kind, memberId, size = 10, compact = fals
             </thead>
             <tbody>
               {result.content.map((row) => (
-                <tr key={row.id}>
+                <tr key={row.id} className={row.voided ? 'is-voided' : undefined}>
                   {config.columns.map((column) => (
                     <td key={column.key}>{column.render(row)}</td>
                   ))}

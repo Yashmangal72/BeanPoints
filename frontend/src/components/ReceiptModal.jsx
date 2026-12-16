@@ -2,6 +2,7 @@ import { formatAmount, formatDate, formatNumber } from '../utils/format.js';
 import { PrintIcon } from './Icons.jsx';
 import Modal from './Modal.jsx';
 import '../styles/receipt.css';
+import '../styles/void.css';
 
 const formatTime = (value) =>
   new Date(value).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
@@ -33,6 +34,13 @@ export default function ReceiptModal({ kind, data, showBalance = false, onClose 
         <article className="receipt">
           <h3 className="receipt-brand">BeanPoints</h3>
           <p className="receipt-sub">{isPurchase ? 'Purchase receipt' : 'Reward redemption'}</p>
+
+          {data.voided && (
+            <>
+              <p className="receipt-void">Void</p>
+              {data.voidReason && <p className="receipt-void-note">{data.voidReason}</p>}
+            </>
+          )}
 
           <hr className="receipt-line" />
           <Row label="Receipt no." value={number} />
