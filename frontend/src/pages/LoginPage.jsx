@@ -115,6 +115,9 @@ export default function LoginPage() {
       <p className="auth-switch">
         Don&apos;t have an account? <Link to="/register">Register</Link>
       </p>
+      <p className="auth-switch">
+        Are you a member? <Link to="/lookup">Check your points</Link>
+      </p>
     </AuthShell>
   );
 }

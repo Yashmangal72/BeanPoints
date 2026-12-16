@@ -59,6 +59,9 @@ public class SecurityConfig {
                                 "/api/auth/logout"
                         ).permitAll()
 
+                        // Public "check my points" page for members (phone + date of birth)
+                        .requestMatchers(HttpMethod.POST, "/api/public/lookup").permitAll()
+
                         // OWNER only
                         .requestMatchers("/api/staff/**").hasRole("OWNER")
 

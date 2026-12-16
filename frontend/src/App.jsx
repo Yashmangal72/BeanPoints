@@ -7,6 +7,7 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import MemberDetailsPage from './pages/MemberDetailsPage.jsx';
 import MemberFormPage from './pages/MemberFormPage.jsx';
+import MemberLookupPage from './pages/MemberLookupPage.jsx';
 import MembersPage from './pages/MembersPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import PurchasesPage from './pages/PurchasesPage.jsx';
@@ -23,6 +24,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+      {/* Open to everyone: members check their own points (phone + date of birth) */}
+      <Route path="/lookup" element={<MemberLookupPage />} />
 
       {/* Only for people who are NOT logged in */}
       <Route element={<PublicOnlyRoute />}>
